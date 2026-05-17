@@ -995,8 +995,7 @@
                         </div>
                      </div>
 
-                     <template x-if="keputusanAI">
-                         <div class="space-y-6">
+                     <div class="space-y-6">
                              <template x-for="q in soalanSubjektifDinamo" :key="q.id">
                                  <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-indigo-50">
                                      <h3 class="font-bold text-lg text-slate-800 mb-3" x-text="q.teks"></h3>
@@ -1013,11 +1012,11 @@
                                          <div class="flex flex-col sm:flex-row gap-4">
                                              <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200 flex-[1]">
                                                  <p class="text-xs text-yellow-600 font-bold uppercase mb-1">AI Score:</p>
-                                                 <p class="font-black text-yellow-800 text-xl"><span x-text="(keputusanAI[q.id] ? keputusanAI[q.id].markahDiberi : 0) || 0"></span> / <span x-text="q.markah"></span></p>
+                                                 <p class="font-black text-yellow-800 text-xl"><span x-text="(keputusanAI && keputusanAI[q.id] ? keputusanAI[q.id].markahDiberi : 0) || 0"></span> / <span x-text="q.markah"></span></p>
                                              </div>
                                              <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200 flex-[3]">
                                                  <p class="text-xs text-indigo-600 font-bold uppercase mb-1 flex items-center gap-1"><i class="fa-solid fa-robot"></i> AI Commander Comment:</p>
-                                                 <p class="font-medium text-indigo-900" x-text="(keputusanAI[q.id] ? keputusanAI[q.id].komen : null) || '-'"></p>
+                                                 <p class="font-medium text-indigo-900" x-text="(keputusanAI && keputusanAI[q.id] ? keputusanAI[q.id].komen : null) || '-'">-</p>
                                              </div>
                                          </div>
                                      </div>
@@ -1037,11 +1036,11 @@
                                                  <div class="flex flex-col sm:flex-row gap-4">
                                                      <div class="bg-yellow-50 p-3 rounded-xl border border-yellow-200 flex-[1]">
                                                          <p class="text-xs text-yellow-600 font-bold uppercase mb-1">AI Score:</p>
-                                                         <p class="font-black text-yellow-800 text-lg"><span x-text="(keputusanAI[sub.id] ? keputusanAI[sub.id].markahDiberi : 0) || 0"></span> / <span x-text="sub.markah"></span> Pts</p>
+                                                         <p class="font-black text-yellow-800 text-lg"><span x-text="(keputusanAI && keputusanAI[sub.id] ? keputusanAI[sub.id].markahDiberi : 0) || 0"></span> / <span x-text="sub.markah"></span> Pts</p>
                                                      </div>
                                                      <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-200 flex-[3]">
                                                          <p class="text-xs text-indigo-600 font-bold uppercase mb-1 flex items-center gap-1"><i class="fa-solid fa-robot"></i> AI Review:</p>
-                                                         <p class="text-sm font-medium text-indigo-900" x-text="(keputusanAI[sub.id] ? keputusanAI[sub.id].komen : null) || '-'"></p>
+                                                         <p class="text-sm font-medium text-indigo-900" x-text="(keputusanAI && keputusanAI[sub.id] ? keputusanAI[sub.id].komen : null) || '-'">-</p>
                                                      </div>
                                                  </div>
                                              </div>
@@ -1051,7 +1050,6 @@
                                  </div>
                              </template>
                          </div>
-                     </template>
                  </div>
                  
                  <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
